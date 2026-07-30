@@ -1,0 +1,330 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | SearchDoc</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --dark-teal: #0d3b36;
+            --dark-teal-2: #0f4a43;
+            --mint: #8fe3d1;
+            --mint-light: #d9f6ee;
+            --cream: #fdfaf3;
+            --gray-bg: #e8e8e8;
+            --text-gray: #55625f;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', -apple-system, sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #f3f0e6 100%);
+            color: var(--dark-teal);
+            min-height: 100vh;
+        }
+
+        /* Navbar (same as index) */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--dark-teal);
+            border-radius: 18px;
+            margin: 24px 40px 0;
+            padding: 18px 32px;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--mint);
+        }
+
+        .navbar a.home-btn {
+            color: var(--dark-teal);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            background: var(--mint);
+            padding: 11px 26px;
+            border-radius: 999px;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .navbar a.home-btn:hover {
+            background: #7ad4c0;
+            transform: translateY(-1px);
+        }
+
+        /* Login layout */
+        .login-wrapper {
+            max-width: 440px;
+            margin: 60px auto 70px;
+            padding: 0 20px;
+        }
+
+        .quote {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--dark-teal-2);
+            font-style: italic;
+            line-height: 1.35;
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 22px;
+            letter-spacing: -0.01em;
+            text-align: center;
+        }
+
+        .quote::before {
+            content: '\201C';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-64px);
+            top: -22px;
+            font-size: 54px;
+            font-style: normal;
+            font-weight: 800;
+            color: var(--mint);
+            line-height: 1;
+        }
+
+        .quote span {
+            background: var(--mint-light);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        h1 {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin: 8px 0 8px;
+            text-align: center;
+        }
+
+        h1 .highlight {
+            background: var(--mint);
+            padding: 2px 10px;
+            border-radius: 6px;
+        }
+
+        .subtitle {
+            color: var(--text-gray);
+            font-size: 14px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* Login card */
+        .login-card {
+            background: #ffffff;
+            padding: 34px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(13, 59, 54, 0.08);
+            border: 1px solid var(--mint);
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--dark-teal);
+            margin-bottom: 8px;
+        }
+
+        .field-input {
+            display: flex;
+            align-items: center;
+            background: var(--cream);
+            border: 1px solid #e6e1d3;
+            border-radius: 12px;
+            padding: 4px 16px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .field-input:focus-within {
+            border-color: var(--mint);
+            box-shadow: 0 0 0 3px var(--mint-light);
+        }
+
+        .field-input .icon {
+            color: var(--text-gray);
+            font-size: 15px;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+        .field-input input {
+            flex: 1;
+            padding: 13px 0;
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            outline: none;
+            color: var(--dark-teal);
+            font-family: inherit;
+        }
+
+        .field-input input::placeholder {
+            color: #a3aca9;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 24px;
+        }
+
+        .form-options a {
+            font-size: 12.5px;
+            color: var(--dark-teal-2);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .form-options a:hover {
+            text-decoration: underline;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            background: var(--dark-teal);
+            color: #ffffff;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        button[type="submit"]:hover {
+            background: var(--dark-teal-2);
+            transform: translateY(-1px);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 26px 0;
+            color: var(--text-gray);
+            font-size: 12px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--mint), transparent);
+            opacity: 0.7;
+        }
+
+        .signup-note {
+            text-align: center;
+            font-size: 13.5px;
+            color: var(--text-gray);
+        }
+
+        .signup-note a {
+            color: var(--dark-teal);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .signup-note a:hover {
+            text-decoration: underline;
+        }
+
+        .form-msg {
+            background: #fdeeee;
+            border: 1px solid #f3c9c9;
+            color: #9c3131;
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-msg:empty {
+            display: none;
+        }
+
+        @media (max-width: 560px) {
+            .navbar { margin: 16px 16px 0; padding: 14px 20px; }
+            .login-wrapper { margin: 40px auto 50px; }
+            .login-card { padding: 28px 22px; border-radius: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="../" class="logo">SearchDoc<span>.</span></a>
+        <a href="../" class="home-btn">Home</a>
+    </div>
+
+    <div class="login-wrapper">
+        <p class="quote">Welcome <span>Back</span>.</p>
+        <h1>Login to your <span class="highlight">Account</span></h1>
+        <p class="subtitle">Access your dashboard and connect with trusted doctors.</p>
+
+        <div class="login-card">
+            <form method="post" action="../login/">
+                {% csrf_token %}
+
+                <div class="field">
+                    <label for="T1">Email</label>
+                    <div class="field-input">
+                        <span class="icon">&#9993;</span>
+                        <input type="text" id="T1" name="T1" placeholder="you@example.com" />
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="T2">Password</label>
+                    <div class="field-input">
+                        <span class="icon">&#128274;</span>
+                        <input type="password" id="T2" name="T2" placeholder="Enter your password" />
+                    </div>
+                </div>
+
+                {% if msg %}
+                    <p class="form-msg">{{ msg }}</p>
+                {% endif %}
+
+                <div class="form-options">
+                    <a href="#">Forgot password?</a>
+                </div>
+
+                <button type="submit">Login</button>
+            </form>
+
+            <div class="divider">OR</div>
+
+            <p class="signup-note">Don't have an account? <a href="#">Sign up</a></p>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,641 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Home</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --dark-teal: #0d3b36;
+            --dark-teal-2: #0f4a43;
+            --mint: #8fe3d1;
+            --mint-light: #d9f6ee;
+            --cream: #fdfaf3;
+            --gray-bg: #e8e8e8;
+            --text-gray: #55625f;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', -apple-system, sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #f3f0e6 100%);
+            color: var(--dark-teal);
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--dark-teal);
+            border-radius: 18px;
+            margin: 24px 40px 0;
+            padding: 18px 32px;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            color: var(--mint);
+        }
+
+        .navbar .badge {
+            color: var(--dark-teal);
+            font-size: 13px;
+            font-weight: 700;
+            background: var(--mint);
+            padding: 10px 24px;
+            border-radius: 999px;
+            letter-spacing: 0.3px;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .navbar .badge:hover {
+            background: #7ad4c0;
+            transform: translateY(-1px);
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--mint-light);
+            font-size: 13px;
+            font-weight: 700;
+            background: transparent;
+            border: 1.5px solid rgba(143, 227, 209, 0.4);
+            padding: 9px 20px;
+            border-radius: 999px;
+            letter-spacing: 0.3px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(143, 227, 209, 0.12);
+            border-color: var(--mint);
+            transform: translateY(-1px);
+        }
+
+        .logout-btn .logout-icon {
+            font-size: 14px;
+            line-height: 1;
+        }
+
+        /* Page heading */
+        .page-head {
+            max-width: 760px;
+            margin: 50px auto 0;
+            padding: 0 20px;
+        }
+
+        .page-head .eyebrow {
+            display: inline-block;
+            background: var(--mint-light);
+            color: var(--dark-teal);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        .page-head h1 {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        .page-head h1 .highlight {
+            background: var(--mint);
+            padding: 2px 10px;
+            border-radius: 6px;
+        }
+
+        .page-head p.subtitle {
+            color: var(--text-gray);
+            font-size: 15px;
+            max-width: 480px;
+        }
+
+        /* Card container */
+        .panel-grid {
+            max-width: 760px;
+            margin: 36px auto 70px;
+            padding: 0 20px;
+            display: grid;
+            gap: 20px;
+        }
+
+        .panel {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 28px 30px;
+            box-shadow: 0 4px 16px rgba(13, 59, 54, 0.06);
+            border-left: 4px solid var(--mint);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-left-color 0.15s ease;
+        }
+
+        .panel:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(13, 59, 54, 0.1);
+            border-left-color: var(--dark-teal);
+        }
+
+        .panel-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--dark-teal);
+            background: var(--mint-light);
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+            letter-spacing: 0.2px;
+        }
+
+        /* Photo block (inside account details card) */
+        .photo-block {
+            margin-bottom: 22px;
+            padding-bottom: 22px;
+            border-bottom: 1px dashed var(--mint);
+        }
+
+        .photo-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .photo-frame {
+            width: 100px;
+            height: 100px;
+            border-radius: 14px;
+            overflow: hidden;
+            background: var(--gray-bg);
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(13, 59, 54, 0.08);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .empty-photo {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .empty-photo .placeholder {
+            width: 100px;
+            height: 100px;
+            border-radius: 14px;
+            background: var(--gray-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-gray);
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .upload-link {
+            display: inline-block;
+            color: var(--dark-teal);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            background: var(--mint);
+            padding: 11px 26px;
+            border-radius: 999px;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .upload-link:hover {
+            background: #7ad4c0;
+            transform: translateY(-1px);
+        }
+
+        /* Profile form */
+        .profile-form .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 20px;
+            margin-bottom: 18px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .field label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 6px;
+        }
+
+        .field .value {
+            font-size: 15px;
+            color: var(--dark-teal);
+            font-weight: 600;
+            padding: 12px 16px;
+            background: var(--cream);
+            border: 1px solid var(--mint);
+            border-radius: 11px;
+        }
+
+        .profile-form button[type="submit"] {
+            background: var(--dark-teal);
+            color: #ffffff;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+            margin-top: 6px;
+        }
+
+        .profile-form button[type="submit"]:hover {
+            background: var(--dark-teal-2);
+            transform: translateY(-1px);
+        }
+
+        /* Saved state */
+        .saved-panel {
+            text-align: center;
+            padding: 40px 30px;
+        }
+
+        .saved-panel .check {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--mint-light);
+            color: var(--dark-teal);
+            font-size: 26px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+        }
+
+        .saved-panel h2 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .saved-panel a {
+            display: inline-block;
+            margin-top: 8px;
+            color: var(--dark-teal);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            background: var(--mint);
+            padding: 11px 26px;
+            border-radius: 999px;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .saved-panel a:hover {
+            background: #7ad4c0;
+            transform: translateY(-1px);
+        }
+
+        /* Quick action nav cards */
+        .nav-cards {
+            max-width: 760px;
+            margin: 36px auto 0;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .nav-card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 14px;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 24px 22px;
+            box-shadow: 0 4px 16px rgba(13, 59, 54, 0.06);
+            border-left: 4px solid var(--mint);
+            text-decoration: none;
+            color: var(--dark-teal);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-left-color 0.15s ease;
+        }
+
+        .nav-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(13, 59, 54, 0.1);
+            border-left-color: var(--dark-teal);
+        }
+
+        .nav-card .nav-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--mint-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .nav-card .nav-title {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .nav-card .nav-desc {
+            font-size: 12.5px;
+            color: var(--text-gray);
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        @media (max-width: 700px) {
+            .nav-cards { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .nav-cards { grid-template-columns: 1fr; }
+        }
+
+        /* Advanced nav cards */
+        .nav-card-advanced {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+            width: 100%;
+            background: linear-gradient(160deg, #ffffff 0%, var(--mint-light) 130%);
+            border-radius: 22px;
+            padding: 26px 24px;
+            text-decoration: none;
+            color: var(--dark-teal);
+            overflow: hidden;
+            isolation: isolate;
+            border: 1px solid rgba(13, 59, 54, 0.08);
+            box-shadow: 0 8px 24px rgba(13, 59, 54, 0.10);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .nav-card-advanced::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            padding: 2px;
+            border-radius: 22px;
+            background: linear-gradient(120deg, var(--mint), var(--dark-teal), var(--mint));
+            background-size: 220% 220%;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            animation: borderFlow 6s ease infinite;
+        }
+
+        .nav-card-advanced::after {
+            content: "";
+            position: absolute;
+            top: -40%;
+            right: -30%;
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, rgba(143, 227, 209, 0.55) 0%, rgba(143, 227, 209, 0) 70%);
+            z-index: -1;
+            transition: transform 0.5s ease;
+        }
+
+        @keyframes borderFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .nav-card-advanced:hover {
+            transform: translateY(-6px) scale(1.015);
+            box-shadow: 0 18px 40px rgba(13, 59, 54, 0.18);
+        }
+
+        .nav-card-advanced:hover::before {
+            opacity: 1;
+        }
+
+        .nav-card-advanced:hover::after {
+            transform: scale(1.3);
+        }
+
+        .nav-card-advanced .nav-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--mint), var(--mint-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+            box-shadow: 0 6px 16px rgba(13, 59, 54, 0.15);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .nav-card-advanced:hover .nav-icon {
+            transform: rotate(-8deg) scale(1.08);
+        }
+
+        .nav-card-advanced .nav-body {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            width: 100%;
+        }
+
+        .nav-card-advanced .nav-title {
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+        }
+
+        .nav-card-advanced .nav-desc {
+            font-size: 12.5px;
+            color: var(--text-gray);
+            font-weight: 500;
+            line-height: 1.45;
+        }
+
+        .nav-card-advanced .nav-arrow {
+            align-self: flex-end;
+            font-size: 18px;
+            color: var(--dark-teal);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .nav-card-advanced:hover .nav-arrow {
+            transform: translateX(6px);
+        }
+
+        .section-divider {
+            max-width: 760px;
+            margin: 0 auto;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--mint), transparent);
+            opacity: 0.6;
+        }
+
+        @media (max-width: 560px) {
+            .navbar { margin: 16px 16px 0; padding: 14px 20px; }
+            .field-row { grid-template-columns: 1fr; }
+            .panel { padding: 22px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">SearchDoc<span>.</span></div>
+        <div class="navbar-right">
+            <a href="../adminreg/" class="badge">Admin</a>
+            <a href="../logout/" class="logout-btn">
+                <span class="logout-icon">&#9211;</span>
+                Logout
+            </a>
+        </div>
+    </div>
+
+    <div class="page-head">
+        <span class="eyebrow">Dashboard</span>
+        <h1>Manage your <span class="highlight">Profile</span></h1>
+        <p class="subtitle">Update your photo and account details below.</p>
+    </div>
+
+    <div class="panel-grid">
+
+        {% if data %}
+            {% for k in data %}
+                <div class="panel">
+                    <span class="panel-title">Account Details</span>
+
+                    <div class="photo-block">
+                        {% if data1 %}
+                            <div class="photo-row">
+                                {% for p in data1 %}
+                                    <div class="photo-frame">
+                                        <img src="../media/{{ p.photo }}" alt="Profile photo"/>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="empty-photo">
+                                <div class="placeholder">No photo</div>
+                                <a href="../uploadphoto/" class="upload-link">Upload Photo</a>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <form class="profile-form" method="post" action="../adminprofile/">
+                        {% csrf_token %}
+                        <div class="field-row">
+                            <div class="field">
+                                <label>Name</label>
+                                <div class="value">{{ k.name }}</div>
+                            </div>
+                            <div class="field">
+                                <label>Contact</label>
+                                <div class="value">{{ k.contact }}</div>
+                            </div>
+                            <div class="field">
+                                <label>Address</label>
+                                <div class="value">{{ k.address }}</div>
+                            </div>
+                            <div class="field">
+                                <label>Email</label>
+                                <div class="value">{{ k.email }}</div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            {% endfor %}
+        {% elif result %}
+            <div class="section-divider"></div>
+            <div class="panel saved-panel">
+                <div class="check">&#10003;</div>
+                <h2>Data saved</h2>
+                <a href="../adminhome">Continue</a>
+            </div>
+        {% endif %}
+
+    </div>
+
+    <div class="nav-cards">
+        <a href="../showadmin/" class="nav-card-advanced">
+            <div class="nav-icon">&#128100;</div>
+            <div class="nav-body">
+                <div class="nav-title">Show Admin</div>
+                <div class="nav-desc">View and manage admin accounts.</div>
+            </div>
+            <div class="nav-arrow">&#8594;</div>
+        </a>
+
+        <a href="../hospitalreg/" class="nav-card-advanced">
+            <div class="nav-icon">&#127973;</div>
+            <div class="nav-body">
+                <div class="nav-title">Hospital Reg</div>
+                <div class="nav-desc">Register a new hospital.</div>
+            </div>
+            <div class="nav-arrow">&#8594;</div>
+        </a>
+
+        <a href="../showhospital/" class="nav-card-advanced">
+            <div class="nav-icon">&#128712;</div>
+            <div class="nav-body">
+                <div class="nav-title">Show Hospital</div>
+                <div class="nav-desc">View all registered hospitals.</div>
+            </div>
+            <div class="nav-arrow">&#8594;</div>
+        </a>
+    </div>
+
+</body>
+</html>

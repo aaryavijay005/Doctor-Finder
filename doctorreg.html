@@ -1,0 +1,340 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Registration</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --dark-teal: #0d3b36;
+            --dark-teal-2: #0f4a43;
+            --mint: #8fe3d1;
+            --mint-light: #d9f6ee;
+            --cream: #fdfaf3;
+            --gray-bg: #e8e8e8;
+            --text-gray: #55625f;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', -apple-system, sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #f3f0e6 100%);
+            color: var(--dark-teal);
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--dark-teal);
+            border-radius: 18px;
+            margin: 24px 40px 0;
+            padding: 18px 32px;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            color: var(--mint);
+        }
+
+        .navbar a.back-btn {
+            color: var(--dark-teal);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            background: var(--mint);
+            padding: 11px 26px;
+            border-radius: 999px;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .navbar a.back-btn:hover {
+            background: #7ad4c0;
+            transform: translateY(-1px);
+        }
+
+        /* Page heading */
+        .page-heading {
+            max-width: 640px;
+            margin: 50px auto 0;
+            padding: 0 40px;
+            text-align: center;
+        }
+
+        .page-heading h1 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .page-heading h1 .highlight {
+            background: var(--mint);
+            padding: 2px 10px;
+            border-radius: 6px;
+        }
+
+        .page-heading p.subtitle {
+            color: var(--text-gray);
+            font-size: 15px;
+            margin-top: 10px;
+        }
+
+        /* Form card */
+        .form-card {
+            max-width: 640px;
+            margin: 36px auto 70px;
+            padding: 34px 38px;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(13, 59, 54, 0.08);
+            border: 1px solid var(--mint);
+        }
+
+        .form-section-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--dark-teal);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin: 22px 0 12px;
+        }
+
+        .form-section-title:first-child {
+            margin-top: 0;
+        }
+
+        .field-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px 18px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-gray);
+        }
+
+        .field input[type="text"] {
+            padding: 12px 16px;
+            border: 1px solid var(--gray-bg);
+            border-radius: 11px;
+            font-size: 14px;
+            outline: none;
+            color: var(--dark-teal);
+            background: var(--cream);
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .field input[type="text"]:focus {
+            border-color: var(--mint);
+            background: #ffffff;
+        }
+
+        .field input[type="text"]::placeholder {
+            color: #a3aca9;
+        }
+
+        /* Day checkboxes styled as toggle pills */
+        .days-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .day-toggle {
+            position: relative;
+        }
+
+        .day-toggle input[type="checkbox"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .day-toggle label {
+            display: inline-block;
+            padding: 9px 18px;
+            border-radius: 999px;
+            background: var(--gray-bg);
+            color: var(--text-gray);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .day-toggle input[type="checkbox"]:checked + label {
+            background: var(--mint);
+            color: var(--dark-teal);
+        }
+
+        .day-toggle input[type="checkbox"]:focus-visible + label {
+            outline: 2px solid var(--dark-teal);
+            outline-offset: 2px;
+        }
+
+        /* Submit */
+        .submit-row {
+            margin-top: 28px;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            background: var(--dark-teal);
+            color: #ffffff;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        button[type="submit"]:hover {
+            background: var(--dark-teal-2);
+            transform: translateY(-1px);
+        }
+
+        /* Message */
+        .msg-banner {
+            max-width: 640px;
+            margin: 0 auto 40px;
+            padding: 0 40px;
+        }
+
+        .msg-banner .msg-box {
+            background: var(--mint-light);
+            color: var(--dark-teal);
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        @media (max-width: 560px) {
+            .navbar { margin: 16px 16px 0; padding: 14px 20px; }
+            .page-heading, .msg-banner { padding: 0 20px; }
+            .form-card { margin: 30px 20px 60px; padding: 26px 22px; }
+            .field-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">SearchDoc<span>.</span></div>
+        <a href="#" class="back-btn" onclick="history.back(); return false;">Back</a>
+    </div>
+
+    <div class="page-heading">
+        <h1>Doctor <span class="highlight">Registration</span></h1>
+        <p class="subtitle">Add a new doctor profile with availability and contact details.</p>
+    </div>
+
+    {% if msg %}
+    <div class="msg-banner">
+        <div class="msg-box">{{ msg }}</div>
+    </div>
+    {% endif %}
+
+    <div class="form-card">
+        <form method="post" action="../doctorreg/">
+            {% csrf_token %}
+
+            <div class="form-section-title">Basic details</div>
+            <div class="field-grid">
+                <div class="field full">
+                    <label for="T1">Doctor name</label>
+                    <input type="text" id="T1" name="T1" placeholder="e.g. Ananya Sharma"/>
+                </div>
+                <div class="field">
+                    <label for="T2">Speciality</label>
+                    <input type="text" id="T2" name="T2" placeholder="e.g. Cardiology"/>
+                </div>
+                <div class="field">
+                    <label for="T3">Qualification</label>
+                    <input type="text" id="T3" name="T3" placeholder="e.g. MBBS, MD"/>
+                </div>
+                <div class="field">
+                    <label for="T4">Experience</label>
+                    <input type="text" id="T4" name="T4" placeholder="e.g. 8 years"/>
+                </div>
+                <div class="field">
+                    <label for="T5">Consultation time</label>
+                    <input type="text" id="T5" name="T5" placeholder="e.g. 10:00 AM - 4:00 PM"/>
+                </div>
+            </div>
+
+            <div class="form-section-title">Weekly availability</div>
+            <div class="days-grid">
+                <div class="day-toggle">
+                    <input type="checkbox" id="T6" name="T6"/>
+                    <label for="T6">Monday</label>
+                </div>
+                <div class="day-toggle">
+                    <input type="checkbox" id="T7" name="T7"/>
+                    <label for="T7">Tuesday</label>
+                </div>
+                <div class="day-toggle">
+                    <input type="checkbox" id="T8" name="T8"/>
+                    <label for="T8">Wednesday</label>
+                </div>
+                <div class="day-toggle">
+                    <input type="checkbox" id="T9" name="T9"/>
+                    <label for="T9">Thursday</label>
+                </div>
+                <div class="day-toggle">
+                    <input type="checkbox" id="T10" name="T10"/>
+                    <label for="T10">Friday</label>
+                </div>
+                <div class="day-toggle">
+                    <input type="checkbox" id="T11" name="T11"/>
+                    <label for="T11">Saturday</label>
+                </div>
+                <div class="day-toggle">
+                    <input type="checkbox" id="T12" name="T12"/>
+                    <label for="T12">Sunday</label>
+                </div>
+            </div>
+
+            <div class="form-section-title">Contact</div>
+            <div class="field-grid">
+                <div class="field full">
+                    <label for="T13">Email</label>
+                    <input type="text" id="T13" name="T13" placeholder="e.g. doctor@example.com"/>
+                </div>
+            </div>
+
+            <div class="submit-row">
+                <button type="submit">Submit</button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

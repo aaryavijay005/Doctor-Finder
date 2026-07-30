@@ -1,0 +1,390 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Search</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --dark-teal: #0d3b36;
+            --dark-teal-2: #0f4a43;
+            --mint: #8fe3d1;
+            --mint-light: #d9f6ee;
+            --cream: #fdfaf3;
+            --gray-bg: #e8e8e8;
+            --text-gray: #55625f;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', -apple-system, sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #f3f0e6 100%);
+            color: var(--dark-teal);
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--dark-teal);
+            border-radius: 18px;
+            margin: 24px 40px 0;
+            padding: 18px 32px;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            color: var(--mint);
+        }
+
+        .navbar a.login-btn {
+            color: var(--dark-teal);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            background: var(--mint);
+            padding: 11px 26px;
+            border-radius: 999px;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .navbar a.login-btn:hover {
+            background: #7ad4c0;
+            transform: translateY(-1px);
+        }
+
+        /* Hero */
+        .hero-section {
+            max-width: 1160px;
+            margin: 50px auto 0;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .quote {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--dark-teal-2);
+            font-style: italic;
+            line-height: 1.35;
+            margin-bottom: 24px;
+            position: relative;
+            padding-left: 22px;
+            letter-spacing: -0.01em;
+        }
+
+        .quote::before {
+            content: '\201C';
+            position: absolute;
+            left: -8px;
+            top: -18px;
+            font-size: 60px;
+            font-style: normal;
+            font-weight: 800;
+            color: var(--mint);
+            line-height: 1;
+        }
+
+        .quote span {
+            background: var(--mint-light);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        h1 {
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 14px;
+        }
+
+        h1 .highlight {
+            background: var(--mint);
+            padding: 2px 10px;
+            border-radius: 6px;
+        }
+
+        .subtitle {
+            color: var(--text-gray);
+            font-size: 15px;
+            margin-bottom: 30px;
+            max-width: 460px;
+        }
+
+        .hero-images {
+            flex: 1;
+            min-width: 280px;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 14px;
+        }
+
+        .hero-images .main-img {
+            grid-row: span 2;
+            border-radius: 18px;
+            overflow: hidden;
+            background: var(--gray-bg);
+        }
+
+        .hero-images .side-img {
+            border-radius: 18px;
+            overflow: hidden;
+            background: var(--gray-bg);
+        }
+
+        .hero-images img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero {
+            max-width: 620px;
+            margin: 0 auto;
+            padding: 0 20px;
+            text-align: left;
+        }
+
+        @media (max-width: 860px) {
+            .hero-section { flex-direction: column; padding: 0 20px; }
+            .hero-text, .hero-images { width: 100%; }
+            .hero { text-align: center; }
+            .quote { padding-left: 0; text-align: center; font-size: 21px; }
+            .quote::before { display: none; }
+        }
+
+        /* Search form */
+        form {
+            display: flex;
+            gap: 10px;
+            background: #ffffff;
+            padding: 8px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(13, 59, 54, 0.08);
+            margin: 20px 0;
+            border: 1px solid var(--mint);
+        }
+
+        form input[type="text"] {
+            flex: 1;
+            padding: 14px 18px;
+            border: none;
+            background: transparent;
+            font-size: 15px;
+            outline: none;
+            color: var(--dark-teal);
+        }
+
+        form input[type="text"]::placeholder {
+            color: #a3aca9;
+        }
+
+        form button[type="submit"] {
+            background: var(--dark-teal);
+            color: #ffffff;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        form button[type="submit"]:hover {
+            background: var(--dark-teal-2);
+            transform: translateY(-1px);
+        }
+
+        /* Results */
+        .results {
+            max-width: 720px;
+            margin: 48px auto 70px;
+            padding: 0 20px;
+            display: grid;
+            gap: 16px;
+        }
+
+        .doctor-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 24px 26px;
+            box-shadow: 0 4px 16px rgba(13, 59, 54, 0.06);
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            border-left: 4px solid var(--mint);
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(13, 59, 54, 0.1);
+            border-left-color: var(--dark-teal);
+        }
+
+        .avatar {
+            flex-shrink: 0;
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background: var(--gray-bg);
+            color: var(--dark-teal);
+            font-weight: 800;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-body {
+            flex: 1;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .doctor-name {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--dark-teal);
+        }
+
+        .doctor-speciality {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--dark-teal);
+            background: var(--mint-light);
+            padding: 4px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .doctor-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 20px;
+            font-size: 13px;
+        }
+
+        .doctor-details p {
+            color: var(--text-gray);
+        }
+
+        .doctor-details p b {
+            color: var(--dark-teal);
+            font-weight: 600;
+        }
+
+        .no-results {
+            max-width: 720px;
+            margin: 48px auto;
+            padding: 0 20px;
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        /* Small extra flourish: subtle divider under hero section */
+        .section-divider {
+            max-width: 720px;
+            margin: 0 auto;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--mint), transparent);
+            opacity: 0.6;
+        }
+
+        @media (max-width: 560px) {
+            .navbar { margin: 16px 16px 0; padding: 14px 20px; }
+            form { flex-direction: column; border-radius: 14px; }
+            .doctor-card { flex-direction: column; }
+            .doctor-details { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">SearchDoc<span>.</span></div>
+        <a href="../login/" class="login-btn">Login</a>
+    </div>
+
+    <div class="hero-section">
+        <div class="hero-text">
+            <div class="hero">
+                <p class="quote">A Truly <span>Amazing Doctor</span> is Hard to Find.</p>
+                <h1>Search your <span class="highlight">Doctor</span></h1>
+                <p class="subtitle">Search by speciality of doctor and connect with trusted doctors near you.</p>
+
+                <form method="post" action="">
+                    {% csrf_token %}
+                    <input type="text" name="T1" placeholder="Search for doctor speciality..."/>
+                    <button type="submit">SEARCH</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="hero-images">
+            <div class="main-img">
+                <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=600&q=80" alt="Doctor"/>
+            </div>
+            <div class="side-img">
+                <img src="https://images.unsplash.com/photo-1622902046580-2b47f47f5471?w=400&q=80" alt="Doctor"/>
+            </div>
+            <div class="side-img">
+                <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80" alt="Doctor"/>
+            </div>
+        </div>
+    </div>
+
+    {% if doctor %}
+        <div class="section-divider"></div>
+        <div class="results">
+            {% for d in doctor %}
+                <div class="doctor-card">
+                    <div class="avatar">{{ d.0|slice:":1" }}</div>
+                    <div class="card-body">
+                        <div class="card-header">
+                            <span class="doctor-name">Dr. {{ d.0 }}</span>
+                            <span class="doctor-speciality">{{ d.1 }}</span>
+                        </div>
+                        <div class="doctor-details">
+                            <p><b>Qualification:</b> {{ d.2 }}</p>
+                            <p><b>Hospital:</b> {{ d.3 }}</p>
+                            <p><b>Contact:</b> {{ d.4 }}</p>
+                            <p><b>Address:</b> {{ d.5 }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% elif error %}
+        <div class="section-divider"></div>
+        <div class="no-results">{{ error }}</div>
+    {% endif %}
+
+</body>
+</html>

@@ -1,0 +1,318 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Photo</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --dark-teal: #0d3b36;
+            --dark-teal-2: #0f4a43;
+            --mint: #8fe3d1;
+            --mint-light: #d9f6ee;
+            --cream: #fdfaf3;
+            --gray-bg: #e8e8e8;
+            --text-gray: #55625f;
+            --error-red: #b00020;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', -apple-system, sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #f3f0e6 100%);
+            color: var(--dark-teal);
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--dark-teal);
+            border-radius: 18px;
+            margin: 24px 40px 0;
+            padding: 18px 32px;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            color: var(--mint);
+        }
+
+        .navbar a.login-btn {
+            color: var(--dark-teal);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            background: var(--mint);
+            padding: 11px 26px;
+            border-radius: 999px;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .navbar a.login-btn:hover {
+            background: #7ad4c0;
+            transform: translateY(-1px);
+        }
+
+        /* Page wrapper */
+        .upload-wrap {
+            max-width: 560px;
+            margin: 70px auto;
+            padding: 0 20px;
+        }
+
+        .upload-card {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 44px 40px;
+            box-shadow: 0 10px 30px rgba(13, 59, 54, 0.08);
+            border: 1px solid var(--mint);
+            text-align: center;
+        }
+
+        .upload-eyebrow {
+            display: inline-block;
+            background: var(--mint-light);
+            color: var(--dark-teal);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        h1 .highlight {
+            background: var(--mint);
+            padding: 2px 10px;
+            border-radius: 6px;
+        }
+
+        .upload-subtitle {
+            color: var(--text-gray);
+            font-size: 14px;
+            max-width: 380px;
+            margin: 0 auto 32px;
+        }
+
+        /* Error message */
+        .form-error {
+            color: var(--error-red);
+            font-size: 13px;
+            font-weight: 600;
+            background: #fdecee;
+            border: 1px solid #f3c1c9;
+            padding: 10px 14px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            text-align: left;
+            display: none;
+        }
+
+        .form-error.visible {
+            display: block;
+        }
+
+        /* Dropzone-styled file field */
+        .file-field {
+            position: relative;
+            border: 2px dashed var(--mint);
+            border-radius: 16px;
+            background: var(--mint-light);
+            padding: 34px 20px;
+            margin-bottom: 22px;
+            transition: border-color 0.2s ease, background 0.2s ease;
+            cursor: pointer;
+        }
+
+        .file-field:hover,
+        .file-field.dragover {
+            border-color: var(--dark-teal);
+            background: #cdf0e5;
+        }
+
+        .file-field .file-icon {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 14px;
+            border-radius: 14px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            pointer-events: none;
+        }
+
+        .file-field .file-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--dark-teal);
+            margin-bottom: 4px;
+            pointer-events: none;
+        }
+
+        .file-field .file-hint {
+            font-size: 12px;
+            color: var(--text-gray);
+            pointer-events: none;
+        }
+
+        .file-field .file-name {
+            margin-top: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--dark-teal-2);
+            background: #ffffff;
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 999px;
+            word-break: break-all;
+            pointer-events: none;
+        }
+
+        .file-field input[type="file"] {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            background: var(--dark-teal);
+            color: #ffffff;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        button[type="submit"]:hover {
+            background: var(--dark-teal-2);
+            transform: translateY(-1px);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 560px) {
+            .navbar { margin: 16px 16px 0; padding: 14px 20px; }
+            .upload-wrap { margin: 40px auto; }
+            .upload-card { padding: 32px 22px; border-radius: 18px; }
+            h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">SearchDoc<span>.</span></div>
+        <a href="../login/" class="login-btn">Login</a>
+    </div>
+
+    <div class="upload-wrap">
+        <div class="upload-card">
+            <span class="upload-eyebrow">PROFILE PHOTO</span>
+            <h1>Upload your <span class="highlight">Photo</span></h1>
+            <p class="upload-subtitle">Add a clear photo so patients can easily recognize and trust you.</p>
+
+            {% if error %}
+                <div class="form-error visible">{{ error }}</div>
+            {% endif %}
+            <div class="form-error" id="clientError"></div>
+
+            <form method="post" action="../uploadphoto/" enctype="multipart/form-data" id="photoForm">
+                {% csrf_token %}
+
+                <!-- Changed from <label> to <div> to avoid the browser firing a
+                     duplicate click on the nested file input, which was causing
+                     the file picker to open/cancel and submit with no file. -->
+                <div class="file-field" id="dropzone">
+                    <div class="file-icon">📷</div>
+                    <div class="file-label">Click to choose a photo</div>
+                    <div class="file-hint">or drag and drop here &middot; PNG/JPG</div>
+                    <div class="file-name" id="fileName" style="display:none;"></div>
+                    <input type="file" name="F1" id="fileInput" accept="image/*" />
+                </div>
+
+                <button type="submit">Upload Photo</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const dropzone = document.getElementById('dropzone');
+        const fileInput = document.getElementById('fileInput');
+        const fileName = document.getElementById('fileName');
+        const photoForm = document.getElementById('photoForm');
+        const clientError = document.getElementById('clientError');
+
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files && fileInput.files.length > 0) {
+                fileName.textContent = fileInput.files[0].name;
+                fileName.style.display = 'inline-block';
+                clientError.classList.remove('visible');
+                clientError.textContent = '';
+            }
+        });
+
+        ['dragenter', 'dragover'].forEach(evt => {
+            dropzone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                dropzone.classList.add('dragover');
+            });
+        });
+
+        ['dragleave', 'drop'].forEach(evt => {
+            dropzone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                dropzone.classList.remove('dragover');
+            });
+        });
+
+        dropzone.addEventListener('drop', (e) => {
+            if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                fileInput.files = e.dataTransfer.files;
+                fileName.textContent = e.dataTransfer.files[0].name;
+                fileName.style.display = 'inline-block';
+                clientError.classList.remove('visible');
+                clientError.textContent = '';
+            }
+        });
+
+        // Stop empty submissions from ever reaching the server.
+        photoForm.addEventListener('submit', (e) => {
+            if (!fileInput.files || fileInput.files.length === 0) {
+                e.preventDefault();
+                clientError.textContent = 'Please choose a photo before uploading.';
+                clientError.classList.add('visible');
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,324 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Hospital</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --dark-teal: #0d3b36;
+            --dark-teal-2: #0f4a43;
+            --mint: #8fe3d1;
+            --mint-light: #d9f6ee;
+            --cream: #fdfaf3;
+            --gray-bg: #e8e8e8;
+            --text-gray: #55625f;
+            --red: #c0432f;
+            --red-light: #fbe3de;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', -apple-system, sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #f3f0e6 100%);
+            color: var(--dark-teal);
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--dark-teal);
+            border-radius: 18px;
+            margin: 24px 40px 0;
+            padding: 18px 32px;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            color: var(--mint);
+        }
+
+        .navbar a.back-btn {
+            color: var(--dark-teal);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            background: var(--mint);
+            padding: 11px 26px;
+            border-radius: 999px;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .navbar a.back-btn:hover {
+            background: #7ad4c0;
+            transform: translateY(-1px);
+        }
+
+        /* Page heading */
+        .page-heading {
+            max-width: 640px;
+            margin: 50px auto 0;
+            padding: 0 40px;
+            text-align: center;
+        }
+
+        .page-heading h1 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .page-heading h1 .highlight {
+            background: var(--red-light);
+            color: var(--red);
+            padding: 2px 10px;
+            border-radius: 6px;
+        }
+
+        .page-heading p.subtitle {
+            color: var(--text-gray);
+            font-size: 15px;
+            margin-top: 10px;
+        }
+
+        /* Warning banner */
+        .warning-banner {
+            max-width: 640px;
+            margin: 24px auto 0;
+            padding: 0 40px;
+        }
+
+        .warning-banner .warning-box {
+            background: var(--red-light);
+            color: var(--red);
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* Confirm card */
+        .confirm-card {
+            max-width: 640px;
+            margin: 30px auto 70px;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px 34px;
+            box-shadow: 0 10px 30px rgba(13, 59, 54, 0.08);
+            border: 1px solid var(--red-light);
+            border-left: 4px solid var(--red);
+        }
+
+        .hospital-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .avatar {
+            flex-shrink: 0;
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background: var(--gray-bg);
+            color: var(--dark-teal);
+            font-weight: 800;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hospital-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark-teal);
+        }
+
+        .hospital-speciality {
+            display: inline-block;
+            margin-top: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--dark-teal);
+            background: var(--mint-light);
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .hospital-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 20px;
+            font-size: 13px;
+            margin-bottom: 24px;
+        }
+
+        .hospital-details p {
+            color: var(--text-gray);
+        }
+
+        .hospital-details p b {
+            color: var(--dark-teal);
+            font-weight: 600;
+        }
+
+        .hospital-details p.full {
+            grid-column: 1 / -1;
+        }
+
+        .beds-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .bed-stat {
+            flex: 1;
+            background: var(--gray-bg);
+            border-radius: 12px;
+            padding: 12px 16px;
+            text-align: center;
+        }
+
+        .bed-stat .bed-count {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--dark-teal);
+        }
+
+        .bed-stat .bed-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .emergency-pill {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+        }
+
+        .emergency-pill.yes {
+            background: var(--mint-light);
+            color: var(--dark-teal);
+        }
+
+        .emergency-pill.no {
+            background: var(--gray-bg);
+            color: var(--text-gray);
+        }
+
+        button.btn-delete {
+            width: 100%;
+            background: var(--red);
+            color: #ffffff;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        button.btn-delete:hover {
+            background: #9e3626;
+            transform: translateY(-1px);
+        }
+
+        .empty-state {
+            max-width: 640px;
+            margin: 60px auto;
+            padding: 0 40px;
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 15px;
+        }
+
+        @media (max-width: 560px) {
+            .navbar { margin: 16px 16px 0; padding: 14px 20px; }
+            .page-heading, .warning-banner { padding: 0 20px; }
+            .confirm-card { margin: 24px 20px 60px; padding: 24px 22px; }
+            .hospital-details { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">SearchDoc<span>.</span></div>
+        <a href="#" class="back-btn" onclick="history.back(); return false;">Back</a>
+    </div>
+
+    <div class="page-heading">
+        <h1>Delete and <span class="highlight">Save</span> Details</h1>
+        <p class="subtitle">Review the hospital record before removing it permanently.</p>
+    </div>
+
+    {% if data %}
+        {% for d in data %}
+        <div class="warning-banner">
+            <div class="warning-box">This action cannot be undone.</div>
+        </div>
+
+        <div class="confirm-card">
+            <div class="hospital-header">
+                <div class="avatar">{{ d.hospital_name|slice:":1" }}</div>
+                <div>
+                    <div class="hospital-name">{{ d.hospital_name }}</div>
+                    <span class="hospital-speciality">{{ d.speciality }}</span>
+                </div>
+            </div>
+
+            <div class="hospital-details">
+                <p class="full"><b>Address:</b> {{ d.address }}</p>
+                <p><b>Contact:</b> {{ d.contact }}</p>
+                <p><b>Email:</b> {{ d.email }}</p>
+            </div>
+
+            <span class="emergency-pill {% if d.emergency %}yes{% else %}no{% endif %}">
+                Emergency: {{ d.emergency }}
+            </span>
+
+            <div class="beds-row">
+                <div class="bed-stat">
+                    <div class="bed-count">{{ d.ac_beds }}</div>
+                    <div class="bed-label">AC Beds</div>
+                </div>
+                <div class="bed-stat">
+                    <div class="bed-count">{{ d.non_ac_beds }}</div>
+                    <div class="bed-label">Non-AC Beds</div>
+                </div>
+            </div>
+
+            <form method="POST" action="../delete_hospital1/">
+                {% csrf_token %}
+                <input type="hidden" name="H1" value="{{ d.email }}">
+                <button type="submit" class="btn-delete">Delete</button>
+            </form>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state">No hospital selected for deletion.</div>
+    {% endif %}
+
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Registration</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --dark-teal: #0d3b36;
+            --dark-teal-2: #0f4a43;
+            --mint: #8fe3d1;
+            --mint-light: #d9f6ee;
+            --cream: #fdfaf3;
+            --gray-bg: #e8e8e8;
+            --text-gray: #55625f;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', -apple-system, sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #f3f0e6 100%);
+            color: var(--dark-teal);
+            min-height: 100vh;
+        }
+
+        /* Navbar (kept consistent with the rest of the site) */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--dark-teal);
+            border-radius: 18px;
+            margin: 24px 40px 0;
+            padding: 18px 32px;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span { color: var(--mint); }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--mint-light);
+            font-size: 13px;
+            font-weight: 700;
+            background: transparent;
+            border: 1.5px solid rgba(143, 227, 209, 0.4);
+            padding: 9px 20px;
+            border-radius: 999px;
+            letter-spacing: 0.3px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(143, 227, 209, 0.12);
+            border-color: var(--mint);
+            transform: translateY(-1px);
+        }
+
+        .back-btn .back-icon {
+            font-size: 14px;
+            line-height: 1;
+        }
+
+        /* Page heading */
+        .page-header {
+            max-width: 560px;
+            margin: 50px auto 0;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .page-header .eyebrow {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: var(--dark-teal);
+            background: var(--mint-light);
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        .page-header h1 {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+        }
+
+        .page-header h1 .highlight {
+            background: var(--mint);
+            padding: 2px 10px;
+            border-radius: 6px;
+        }
+
+        .page-header p.subtitle {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        /* Message banner */
+        .msg-banner {
+            max-width: 560px;
+            margin: 22px auto 0;
+            padding: 0 20px;
+        }
+
+        .msg-banner .msg-box {
+            background: var(--mint-light);
+            border: 1px solid var(--mint);
+            color: var(--dark-teal);
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 12px 18px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        /* Form card */
+        .card-wrap {
+            max-width: 560px;
+            margin: 36px auto 70px;
+            padding: 0 20px;
+        }
+
+        form.reg-form {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 32px 34px;
+            box-shadow: 0 10px 30px rgba(13, 59, 54, 0.08);
+            border: 1px solid var(--mint);
+            border-left: 4px solid var(--dark-teal);
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            color: var(--text-gray);
+            margin-bottom: 6px;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 13px 16px;
+            border: 1px solid var(--gray-bg);
+            border-radius: 11px;
+            background: var(--cream);
+            font-size: 15px;
+            font-family: inherit;
+            color: var(--dark-teal);
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .field input:focus {
+            border-color: var(--mint);
+            box-shadow: 0 0 0 3px var(--mint-light);
+        }
+
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .actions {
+            margin-top: 26px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        button[type="submit"] {
+            background: var(--dark-teal);
+            color: #ffffff;
+            border: none;
+            padding: 14px 34px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        button[type="submit"]:hover {
+            background: var(--dark-teal-2);
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 560px) {
+            .navbar { margin: 16px 16px 0; padding: 14px 20px; }
+            .field-row { grid-template-columns: 1fr; gap: 0; }
+            form.reg-form { padding: 26px 20px; border-radius: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">SearchDoc<span>.</span></div>
+        <a href="../adminhome/" class="back-btn">
+            <span class="back-icon">&#8592;</span>
+            Back
+        </a>
+    </div>
+
+    <div class="page-header">
+        <span class="eyebrow">Admin</span>
+        <h1>Create an <span class="highlight">Admin Account</span></h1>
+        <p class="subtitle">Register a new admin to manage doctors and hospitals on the platform.</p>
+    </div>
+
+    {% if msg %}
+    <div class="msg-banner">
+        <div class="msg-box">{{ msg }}</div>
+    </div>
+    {% endif %}
+
+    <div class="card-wrap">
+        <form class="reg-form" method="post" action="../adminreg/">
+            {% csrf_token %}
+
+            <div class="field">
+                <label for="T1">Name</label>
+                <input type="text" id="T1" name="T1" placeholder="Enter full name">
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label for="T2">Email</label>
+                    <input type="text" id="T2" name="T2" placeholder="you@example.com">
+                </div>
+                <div class="field">
+                    <label for="T3">Contact</label>
+                    <input type="text" id="T3" name="T3" placeholder="Phone number">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="T4">Address</label>
+                <input type="text" id="T4" name="T4" placeholder="Enter address">
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label for="T5">Password</label>
+                    <input type="password" id="T5" name="T5" placeholder="Create a password">
+                </div>
+                <div class="field">
+                    <label for="T6">Confirm Password</label>
+                    <input type="password" id="T6" name="T6" placeholder="Re-enter password">
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="submit">Submit</button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

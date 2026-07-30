@@ -1,0 +1,288 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Doctor</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --dark-teal: #0d3b36;
+            --dark-teal-2: #0f4a43;
+            --mint: #8fe3d1;
+            --mint-light: #d9f6ee;
+            --cream: #fdfaf3;
+            --gray-bg: #e8e8e8;
+            --text-gray: #55625f;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', -apple-system, sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #f3f0e6 100%);
+            color: var(--dark-teal);
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--dark-teal);
+            border-radius: 18px;
+            margin: 24px 40px 0;
+            padding: 18px 32px;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            color: var(--mint);
+        }
+
+        .navbar a.back-btn {
+            color: var(--dark-teal);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            background: var(--mint);
+            padding: 11px 26px;
+            border-radius: 999px;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .navbar a.back-btn:hover {
+            background: #7ad4c0;
+            transform: translateY(-1px);
+        }
+
+        /* Page heading */
+        .page-heading {
+            max-width: 640px;
+            margin: 50px auto 0;
+            padding: 0 40px;
+            text-align: center;
+        }
+
+        .page-heading h1 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .page-heading h1 .highlight {
+            background: var(--mint);
+            padding: 2px 10px;
+            border-radius: 6px;
+        }
+
+        .page-heading p.subtitle {
+            color: var(--text-gray);
+            font-size: 15px;
+            margin-top: 10px;
+        }
+
+        /* Form card */
+        .form-card {
+            max-width: 640px;
+            margin: 36px auto 40px;
+            padding: 34px 38px;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(13, 59, 54, 0.08);
+            border: 1px solid var(--mint);
+        }
+
+        .form-section-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--dark-teal);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin: 22px 0 12px;
+        }
+
+        .form-section-title:first-child {
+            margin-top: 0;
+        }
+
+        .field-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px 18px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-gray);
+        }
+
+        .field input[type="text"] {
+            padding: 12px 16px;
+            border: 1px solid var(--gray-bg);
+            border-radius: 11px;
+            font-size: 14px;
+            outline: none;
+            color: var(--dark-teal);
+            background: var(--cream);
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .field input[type="text"]:focus {
+            border-color: var(--mint);
+            background: #ffffff;
+        }
+
+        .field input[readonly] {
+            background: var(--gray-bg);
+            color: var(--text-gray);
+            cursor: not-allowed;
+        }
+
+        /* Submit */
+        .submit-row {
+            margin-top: 28px;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            background: var(--dark-teal);
+            color: #ffffff;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        button[type="submit"]:hover {
+            background: var(--dark-teal-2);
+            transform: translateY(-1px);
+        }
+
+        .empty-state {
+            max-width: 640px;
+            margin: 60px auto;
+            padding: 0 40px;
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 15px;
+        }
+
+        @media (max-width: 560px) {
+            .navbar { margin: 16px 16px 0; padding: 14px 20px; }
+            .page-heading { padding: 0 20px; }
+            .form-card { margin: 30px 20px 60px; padding: 26px 22px; }
+            .field-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">SearchDoc<span>.</span></div>
+        <a href="#" class="back-btn" onclick="history.back(); return false;">Back</a>
+    </div>
+
+    <div class="page-heading">
+        <h1>Edit and <span class="highlight">Save</span> Details</h1>
+        <p class="subtitle">Update this doctor's profile and weekly availability.</p>
+    </div>
+
+    {% if data %}
+        {% for d in data %}
+        <div class="form-card">
+            <form method="POST" action="../edit_doctor1/">
+                {% csrf_token %}
+
+                <div class="form-section-title">Basic details</div>
+                <div class="field-grid">
+                    <div class="field full">
+                        <label for="T0">Doctor ID</label>
+                        <input type="text" id="T0" name="T0" value="{{ d.doctor_id }}" readonly>
+                    </div>
+                    <div class="field full">
+                        <label for="T1">Doctor name</label>
+                        <input type="text" id="T1" name="T1" value="{{ d.doctor_name }}">
+                    </div>
+                    <div class="field">
+                        <label for="T2">Speciality</label>
+                        <input type="text" id="T2" name="T2" value="{{ d.speciality }}">
+                    </div>
+                    <div class="field">
+                        <label for="T3">Qualification</label>
+                        <input type="text" id="T3" name="T3" value="{{ d.qualification }}">
+                    </div>
+                    <div class="field">
+                        <label for="T4">Experience</label>
+                        <input type="text" id="T4" name="T4" value="{{ d.experience }}">
+                    </div>
+                    <div class="field">
+                        <label for="T5">Consultation time</label>
+                        <input type="text" id="T5" name="T5" value="{{ d.time }}">
+                    </div>
+                </div>
+
+                <div class="form-section-title">Weekly availability</div>
+                <div class="field-grid">
+                    <div class="field">
+                        <label for="T6">Monday</label>
+                        <input type="text" id="T6" name="T6" value="{{ d.monday }}">
+                    </div>
+                    <div class="field">
+                        <label for="T7">Tuesday</label>
+                        <input type="text" id="T7" name="T7" value="{{ d.tuesday }}">
+                    </div>
+                    <div class="field">
+                        <label for="T8">Wednesday</label>
+                        <input type="text" id="T8" name="T8" value="{{ d.wednesday }}">
+                    </div>
+                    <div class="field">
+                        <label for="T9">Thursday</label>
+                        <input type="text" id="T9" name="T9" value="{{ d.thurusday }}">
+                    </div>
+                    <div class="field">
+                        <label for="T10">Friday</label>
+                        <input type="text" id="T10" name="T10" value="{{ d.friday }}">
+                    </div>
+                    <div class="field">
+                        <label for="T11">Saturday</label>
+                        <input type="text" id="T11" name="T11" value="{{ d.saturday }}">
+                    </div>
+                    <div class="field">
+                        <label for="T12">Sunday</label>
+                        <input type="text" id="T12" name="T12" value="{{ d.sunday }}">
+                    </div>
+                </div>
+
+                <div class="submit-row">
+                    <button type="submit">Save</button>
+                </div>
+            </form>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state">No doctor details to edit.</div>
+    {% endif %}
+
+</body>
+</html>

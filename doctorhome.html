@@ -1,0 +1,10 @@
+<h2>Doctor Home</h2>
+{% if data %}
+  {% for d in data %}
+    <h2>{{d.doctor_name}}</h2>
+    <p>Name: {{d.doctor_name}}<br>
+      Speciality : {{d.speciality}}<br>
+      Experience : {{d.experience}}<br>
+      Email : {{d.email_hospital}}</p>
+    {% endfor %}
+{% endif %}

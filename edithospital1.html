@@ -1,0 +1,161 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Details Saved</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --dark-teal: #0d3b36;
+            --dark-teal-2: #0f4a43;
+            --mint: #8fe3d1;
+            --mint-light: #d9f6ee;
+            --cream: #fdfaf3;
+            --gray-bg: #e8e8e8;
+            --text-gray: #55625f;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', -apple-system, sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #f3f0e6 100%);
+            color: var(--dark-teal);
+            min-height: 100vh;
+        }
+
+        /* Navbar (kept consistent with the rest of the site) */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--dark-teal);
+            border-radius: 18px;
+            margin: 24px 40px 0;
+            padding: 18px 32px;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span { color: var(--mint); }
+
+        /* Confirmation panel */
+        .confirm-wrap {
+            max-width: 520px;
+            margin: 90px auto;
+            padding: 0 20px;
+        }
+
+        .confirm-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 46px 40px;
+            box-shadow: 0 10px 30px rgba(13, 59, 54, 0.08);
+            border: 1px solid var(--mint);
+            border-left: 4px solid var(--dark-teal);
+            text-align: center;
+        }
+
+        .check-badge {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 22px;
+            border-radius: 50%;
+            background: var(--mint-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .check-badge svg {
+            width: 30px;
+            height: 30px;
+        }
+
+        .check-badge svg path {
+            stroke: var(--dark-teal);
+        }
+
+        .confirm-card .eyebrow {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: var(--dark-teal);
+            background: var(--mint-light);
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+        }
+
+        .confirm-card h1 {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+        }
+
+        .confirm-card h1 .highlight {
+            background: var(--mint);
+            padding: 2px 10px;
+            border-radius: 6px;
+        }
+
+        .confirm-card p.subtitle {
+            color: var(--text-gray);
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .continue-btn {
+            display: inline-block;
+            background: var(--dark-teal);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            padding: 14px 34px;
+            border-radius: 11px;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .continue-btn:hover {
+            background: var(--dark-teal-2);
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 560px) {
+            .navbar { margin: 16px 16px 0; padding: 14px 20px; }
+            .confirm-wrap { margin: 60px auto; }
+            .confirm-card { padding: 36px 24px; border-radius: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">SearchDoc<span>.</span></div>
+    </div>
+
+    <div class="confirm-wrap">
+        <div class="confirm-card">
+            <div class="check-badge">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 12.5L9.5 18L20 6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <span class="eyebrow">Hospital Admin</span>
+            <h1>Edit and Save Details</h1>
+            <p class="subtitle"><span class="highlight" style="background:none;padding:0;">Data Saved</span> — your hospital's information has been updated successfully.</p>
+            <a href="../showhospital/" class="continue-btn">Continue</a>
+        </div>
+    </div>
+
+</body>
+</html>

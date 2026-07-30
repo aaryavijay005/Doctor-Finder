@@ -1,0 +1,263 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Hospital Details</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --dark-teal: #0d3b36;
+            --dark-teal-2: #0f4a43;
+            --mint: #8fe3d1;
+            --mint-light: #d9f6ee;
+            --cream: #fdfaf3;
+            --gray-bg: #e8e8e8;
+            --text-gray: #55625f;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', -apple-system, sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #f3f0e6 100%);
+            color: var(--dark-teal);
+            min-height: 100vh;
+        }
+
+        /* Navbar (kept consistent with the rest of the site) */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--dark-teal);
+            border-radius: 18px;
+            margin: 24px 40px 0;
+            padding: 18px 32px;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span { color: var(--mint); }
+
+        /* Page heading */
+        .page-header {
+            max-width: 640px;
+            margin: 50px auto 0;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .page-header .eyebrow {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: var(--dark-teal);
+            background: var(--mint-light);
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        .page-header h1 {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+        }
+
+        .page-header h1 .highlight {
+            background: var(--mint);
+            padding: 2px 10px;
+            border-radius: 6px;
+        }
+
+        .page-header p.subtitle {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        /* Form card */
+        .card-wrap {
+            max-width: 640px;
+            margin: 36px auto 70px;
+            padding: 0 20px;
+        }
+
+        form.edit-form {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 32px 34px;
+            box-shadow: 0 10px 30px rgba(13, 59, 54, 0.08);
+            border: 1px solid var(--mint);
+            border-left: 4px solid var(--dark-teal);
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            color: var(--text-gray);
+            margin-bottom: 6px;
+        }
+
+        .field input[type="text"] {
+            width: 100%;
+            padding: 13px 16px;
+            border: 1px solid var(--gray-bg);
+            border-radius: 11px;
+            background: var(--cream);
+            font-size: 15px;
+            font-family: inherit;
+            color: var(--dark-teal);
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .field input[type="text"]:focus {
+            border-color: var(--mint);
+            box-shadow: 0 0 0 3px var(--mint-light);
+        }
+
+        .field input[readonly] {
+            background: var(--gray-bg);
+            color: var(--text-gray);
+            cursor: not-allowed;
+        }
+
+        .field .hint {
+            font-size: 11px;
+            color: #9aa39f;
+            margin-top: 4px;
+        }
+
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .actions {
+            margin-top: 26px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        button[type="submit"] {
+            background: var(--dark-teal);
+            color: #ffffff;
+            border: none;
+            padding: 14px 34px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        button[type="submit"]:hover {
+            background: var(--dark-teal-2);
+            transform: translateY(-1px);
+        }
+
+        .empty-state {
+            max-width: 640px;
+            margin: 60px auto;
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        @media (max-width: 560px) {
+            .navbar { margin: 16px 16px 0; padding: 14px 20px; }
+            .field-row { grid-template-columns: 1fr; gap: 0; }
+            form.edit-form { padding: 26px 20px; border-radius: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">SearchDoc<span>.</span></div>
+    </div>
+
+    <div class="page-header">
+        <span class="eyebrow">Hospital Admin</span>
+        <h1>Edit and <span class="highlight">Save Details</span></h1>
+        <p class="subtitle">Update your hospital's profile so patients always see accurate information.</p>
+    </div>
+
+    <div class="card-wrap">
+    {% if data %}
+        {% for d in data %}
+        <form class="edit-form" method="POST" action="../edit_hospital1/">
+            {% csrf_token %}
+
+            <div class="field">
+                <label for="T1">Hospital Name</label>
+                <input type="text" id="T1" name="T1" value="{{ d.hospital_name }}">
+            </div>
+
+            <div class="field">
+                <label for="T2">Address</label>
+                <input type="text" id="T2" name="T2" value="{{ d.address }}">
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label for="T3">Contact</label>
+                    <input type="text" id="T3" name="T3" value="{{ d.contact }}">
+                </div>
+                <div class="field">
+                    <label for="T4">Speciality</label>
+                    <input type="text" id="T4" name="T4" value="{{ d.speciality }}">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="T5">Emergency</label>
+                <input type="text" id="T5" name="T5" value="{{ d.emergency }}">
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label for="T6">AC Beds</label>
+                    <input type="text" id="T6" name="T6" value="{{ d.ac_beds }}">
+                </div>
+                <div class="field">
+                    <label for="T7">Non-AC Beds</label>
+                    <input type="text" id="T7" name="T7" value="{{ d.non_ac_beds }}">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="T8">E-mail</label>
+                <input readonly type="text" id="T8" name="T8" value="{{ d.email }}">
+                <p class="hint">E-mail is linked to your account and can't be changed here.</p>
+            </div>
+
+            <div class="actions">
+                <button type="submit">Save Changes</button>
+            </div>
+        </form>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state">No hospital details found to edit.</div>
+    {% endif %}
+    </div>
+
+</body>
+</html>
